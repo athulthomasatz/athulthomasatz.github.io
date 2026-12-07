@@ -34,13 +34,47 @@ const CERTIFICATES = [
 
 const PREVIEWS = {
   home: (
-    <div className="space-y-3">
-      <p className="text-white font-medium text-lg">Athul Thomas</p>
-      <p className="text-sm">Full-Stack Developer building modern web experiences.</p>
-      <div className="flex flex-wrap gap-2 mt-3">
-        <span className="px-2 py-0.5 rounded-md bg-white/10 text-xs font-mono" style={{ color: '#ffffff' }}>React</span>
-        <span className="px-2 py-0.5 rounded-md bg-white/10 text-xs font-mono" style={{ color: '#ffffff' }}>Node.js</span>
-        <span className="px-2 py-0.5 rounded-md bg-white/10 text-xs font-mono" style={{ color: '#ffffff' }}>TypeScript</span>
+    <div className="flex flex-col h-full justify-between gap-3">
+      <div className="space-y-3">
+        <div className="flex items-center justify-between">
+          <span className="text-[10px] font-mono text-white/30 tracking-[0.15em]">ID: HOME_SYS</span>
+          <span className="px-2 py-0.5 rounded border border-white/20 text-[10px] font-mono text-white/50">ACTIVE</span>
+        </div>
+        <h2 className="text-xl lg:text-2xl font-mono font-medium tracking-tight text-white">
+          <span className="text-white/40 mr-2">&gt;</span>HELLO_WORLD
+        </h2>
+        <p className="text-sm leading-relaxed max-w-md">
+          Full-Stack Developer building modern web experiences. Specialized in distributed systems,
+          brutalist interfaces, and scalable architectures.
+        </p>
+      </div>
+      <div className="space-y-3">
+        <div className="flex flex-wrap gap-2">
+          <span className="px-2 py-0.5 rounded-md bg-white/10 text-[11px] font-mono text-white/70">React</span>
+          <span className="px-2 py-0.5 rounded-md bg-white/10 text-[11px] font-mono text-white/70">Node.js</span>
+          <span className="px-2 py-0.5 rounded-md bg-white/10 text-[11px] font-mono text-white/70">TypeScript</span>
+          <span className="px-2 py-0.5 rounded-md bg-white/10 text-[11px] font-mono text-white/70">Go</span>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              window.dispatchEvent(new CustomEvent('block-select', { detail: 'contact' }));
+            }}
+            className="px-3 py-1.5 rounded-md bg-white text-black text-[11px] font-mono font-medium hover:bg-white/90 transition-colors"
+          >
+            INITIATE_CONTACT
+          </button>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              window.dispatchEvent(new CustomEvent('block-select', { detail: 'experience' }));
+            }}
+            className="px-3 py-1.5 rounded-md border border-white/20 text-white/70 text-[11px] font-mono hover:border-white/40 hover:text-white transition-colors"
+          >
+            VIEW_LOGS
+          </button>
+        </div>
       </div>
     </div>
   ),
@@ -250,24 +284,41 @@ export default function DashboardGrid() {
 
   return (
     <>
-      {/* Grid — 3 equal columns, 2 rows */}
+      {/* Grid — bento layout: Home 2×2, Projects 1×2 tall */}
       <div
         className="
-          grid gap-4 md:gap-5 lg:gap-6
+          grid gap-3 md:gap-4 lg:gap-4
           grid-cols-1
           md:grid-cols-2
-          lg:grid-cols-3
+          lg:grid-cols-4
+          lg:grid-rows-[1fr_1fr_1fr]
+          auto-rows-fr
           w-full
+          h-full
           min-h-0
         "
       >
         {BLOCKS.map((block, index) => {
           const isHome = block.id === 'home';
 
+          // Explicit grid placement on desktop
+          const placementClasses = {
+            home:      'md:col-span-2 md:row-span-2 lg:col-start-1 lg:col-span-2 lg:row-start-1 lg:row-span-2',
+            about:     'lg:col-start-4 lg:col-span-1 lg:row-start-1 lg:row-span-1',
+            projects:  'lg:col-start-3 lg:col-span-1 lg:row-start-1 lg:row-span-2',
+            certificates: 'lg:col-start-1 lg:col-span-1 lg:row-start-3 lg:row-span-1',
+            experience:   'lg:col-start-2 lg:col-span-1 lg:row-start-3 lg:row-span-1',
+            contact:      'lg:col-start-3 lg:col-span-1 lg:row-start-3 lg:row-span-1',
+          };
+
           return (
             <div
               key={block.id}
-              className={isHome ? 'min-h-[260px]' : ''}
+              className={`
+                h-full min-h-0
+                ${isHome ? 'md:col-span-2 md:row-span-2' : 'md:col-span-1'}
+                ${placementClasses[block.id] || ''}
+              `}
             >
               <BlockCard
                 ref={(el) => { blockRefs.current[index] = el; }}
@@ -278,6 +329,7 @@ export default function DashboardGrid() {
                 isSelected={selectedIndex === index}
                 onSelect={handleSelect}
                 onExpand={handleExpand}
+                className="h-full"
               >
                 {PREVIEWS[block.id]}
               </BlockCard>

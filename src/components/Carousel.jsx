@@ -17,13 +17,13 @@ export default function Carousel({ items, renderItem }) {
   return (
     <div className="relative">
       {/* Slide container */}
-      <div className="rounded-lg border border-white/10 bg-black/40 p-4 min-h-[140px] flex flex-col justify-center">
+      <div className="rounded-lg border border-white/10 bg-black/40 p-3 min-h-[100px] flex flex-col justify-center">
         {renderItem(items[index])}
       </div>
 
       {/* Direction buttons */}
       {items.length > 1 && (
-        <div className="flex items-center justify-end gap-2 mt-3">
+        <div className="flex items-center justify-end gap-2 mt-2">
           <button
             onClick={goPrev}
             aria-label="Previous"

@@ -29,7 +29,7 @@ const BlockCard = forwardRef(function BlockCard(
         ease: [0.22, 1, 0.36, 1],
       }}
       className={`
-        relative rounded-xl border p-5 outline-none overflow-visible
+        relative rounded-xl border p-4 outline-none overflow-visible
         transition-colors duration-200
         focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-0
         ${
@@ -51,7 +51,7 @@ const BlockCard = forwardRef(function BlockCard(
       }
     >
       {/* Header: UPPERCASE title left, category icon right */}
-      <div className="flex items-center justify-between mb-5">
+      <div className="flex items-center justify-between mb-3">
         <h3
           className="
             text-xs font-mono font-medium tracking-[0.15em] uppercase

@@ -207,3 +207,41 @@ The v2 link to v1 uses the explicit file path:
 - **Fonts:** Inter (sans) + JetBrains Mono (mono) loaded via Google Fonts in `Layout.astro`.
 - **Theme:** Dark-first design (`bg-neutral-950 text-neutral-100`). Light mode toggle can be added later as a React island.
 - **Always run `npm run build` before deploying** to ensure v1 is copied into the build.
+
+
+
+Here's a summary of the changes I made:
+
+  ┌──────────────┬─────────────────────┬──────────────────────────────────────────┐
+  │ Change       │ Before              │ After                                    │
+  ├──────────────┼─────────────────────┼──────────────────────────────────────────┤
+  │ Home width   │ 66% (2 of 3 cols)   │ 50% (2 of 4 cols)                        │
+  │ Grid columns │ 3 cols              │ 4 cols on desktop                        │
+  │ Home size    │ 2×2 (66% wide)      │ 2×2 (50% wide)                           │
+  │ Contact      │ 1 col               │ 2 cols (fills bottom-left)               │
+  │ Other cards  │ 1 col each          │ 1 col each (About, Projects, Certs, Exp) │
+  │ Gaps         │ 24px                │ 16px (tighter)                           │
+  │ Scroll       │ Yes                 │ No on desktop (h-screen overflow-hidden) │
+  │ Home content │ Large spacing       │ Compact to fit smaller cell              │
+  │ Carousel     │ 140px min + padding │ 100px min + less padding                 │
+  └──────────────┴─────────────────────┴──────────────────────────────────────────
+
+---
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs are tracked as GitHub issues in `athulthomasatz/athulthomasatz.github.io` using the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The repository uses the five default triage labels. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: the root `GLOSSARY.md` and `docs/adr/` contain domain vocabulary and architectural decisions. See `docs/agents/domain.md`.
+
+### Ralph loop
+
+Run `./ralph/once.sh` for one watched ticket or `./ralph/afk.sh <max-iterations>` for unattended execution. Both require the Codex CLI, GitHub CLI, and a clean checkout of `main`. Ralph selects only executable `ready-for-agent` tickets with no open blockers, works on issue branches, and opens pull requests for human review. It never pushes to `main` or closes issues directly. AWS sign-in, credentials, console-only steps, and paid decisions escalate to a human. Logs and deployment artifacts are ignored.

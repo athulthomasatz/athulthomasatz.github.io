@@ -11,13 +11,13 @@ import '../styles/global.css';
     <Sidebar client:load />
     <MobileDrawer client:load />
 
-    <main class="main-content flex-1 min-h-screen p-4 md:p-6 lg:p-8 flex flex-col">
+    <main class="main-content flex-1 min-h-screen lg:h-screen lg:overflow-hidden p-4 md:p-6 lg:p-6 flex flex-col">
       <!-- SYSTEM_ROOT style header -->
       <header class="
         flex items-center justify-between
-        mb-6 lg:mb-8
+        mb-4 lg:mb-5
         pl-12 md:pl-0
-        py-3 px-4 md:px-0
+        py-2 px-4 md:px-0
         border-b border-white/5
       ">
         <!-- Left: Brand -->
@@ -58,7 +58,7 @@ import '../styles/global.css';
       </header>
 
       <!-- Dashboard Grid -->
-      <div class="flex-1 flex items-start">
+      <div class="flex-1 min-h-0">
         <DashboardGrid client:load />
       </div>
     </main>

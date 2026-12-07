@@ -23,3 +23,7 @@ pnpm-debug.log*
 # IDE
 .vscode/
 .idea/
+
+# Ralph agent output
+ralph/logs/
+ralph/artifacts/
