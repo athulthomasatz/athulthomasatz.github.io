@@ -1,0 +1,8 @@
+{
+  "name": "athulthomasatz-portfolio",
+  "deploy": {
+    "install": "true",
+    "build": "bash scripts/prepare-amplify-site.sh",
+    "output_directory": "dist/amplify-site"
+  }
+}

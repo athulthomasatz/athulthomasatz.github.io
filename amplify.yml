@@ -1,0 +1,13 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - "true"
+    build:
+      commands:
+        - bash scripts/prepare-amplify-site.sh
+  artifacts:
+    baseDirectory: dist/amplify-site
+    files:
+      - '**/*'
